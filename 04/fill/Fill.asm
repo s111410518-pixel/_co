@@ -11,4 +11,44 @@
 // "white" in every pixel;
 // the screen should remain fully clear as long as no key is pressed.
 
-// Put your code here.
+ (START)
+    @KBD
+    D=M
+
+    @CLEAR
+    D;JEQ
+
+    @color
+    M=-1
+    @DRAW
+    0;JMP
+
+(CLEAR)
+    @color
+    M=0
+
+(DRAW)
+    @SCREEN
+    D=A
+    @pixel
+    M=D
+
+(LOOP)
+    @pixel
+    D=M
+    @24576
+    D=A-D
+    @START
+    D;JLE
+
+    @color
+    D=M
+    @pixel
+    A=M
+    M=D
+
+    @pixel
+    M=M+1
+
+    @LOOP
+    0;JMP
