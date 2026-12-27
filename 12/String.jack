@@ -10,54 +10,157 @@
  * string-oriented operations.
  */
 class String {
+    field Array chars;
+    field int lengthValue;
+    field int maxLengthValue;
 
     /** constructs a new empty string with a maximum length of maxLength
      *  and initial length of 0. */
     constructor String new(int maxLength) {
+        let chars = Array.new(maxLength);
+        let lengthValue = 0;
+        let maxLengthValue = maxLength;
+        return this;
     }
 
     /** Disposes this string. */
     method void dispose() {
+        do chars.dispose();
+        do Memory.deAlloc(this);
+        return;
     }
 
     /** Returns the current length of this string. */
     method int length() {
+        return lengthValue;
     }
 
     /** Returns the character at the j-th location of this string. */
     method char charAt(int j) {
+        if ((j < 0) | (j > (lengthValue - 1))) {
+            do Sys.error(15);
+        }
+        return chars[j];
     }
 
     /** Sets the character at the j-th location of this string to c. */
     method void setCharAt(int j, char c) {
+        if ((j < 0) | (j > (lengthValue - 1))) {
+            do Sys.error(16);
+        }
+        let chars[j] = c;
+        return;
     }
 
     /** Appends c to this string's end and returns this string. */
     method String appendChar(char c) {
+        if (lengthValue = maxLengthValue) {
+            do Sys.error(17);
+        }
+        let chars[lengthValue] = c;
+        let lengthValue = lengthValue + 1;
+        return this;
     }
 
     /** Erases the last character from this string. */
     method void eraseLastChar() {
+        if (lengthValue > 0) {
+            let lengthValue = lengthValue - 1;
+        }
+        return;
     }
 
-    /** Returns the integer value of this string, 
+    /** Returns the integer value of this string,
      *  until a non-digit character is detected. */
     method int intValue() {
+        var int value, i, digit;
+        var boolean negative;
+        let value = 0;
+        let i = 0;
+        let negative = false;
+        if ((lengthValue > 0) & (chars[0] = 45)) {
+            let negative = true;
+            let i = 1;
+        }
+        while (i < lengthValue) {
+            let digit = chars[i];
+            if ((digit < 48) | (digit > 57)) {
+                if (negative) {
+                    return -value;
+                }
+                return value;
+            }
+            let value = (value * 10) + (digit - 48);
+            let i = i + 1;
+        }
+        if (negative) {
+            return -value;
+        }
+        return value;
     }
 
     /** Sets this string to hold a representation of the given value. */
     method void setInt(int val) {
+        var int lastDigit, quotient;
+        let lengthValue = 0;
+        if (val < 0) {
+            do appendChar(45);
+            let val = -val;
+        }
+        if (val = 0) {
+            do appendChar(48);
+            return;
+        }
+        let quotient = val;
+        while (quotient > 0) {
+            let lastDigit = quotient - ((quotient / 10) * 10);
+            if (lastDigit = 0) { do appendChar(48); }
+            if (lastDigit = 1) { do appendChar(49); }
+            if (lastDigit = 2) { do appendChar(50); }
+            if (lastDigit = 3) { do appendChar(51); }
+            if (lastDigit = 4) { do appendChar(52); }
+            if (lastDigit = 5) { do appendChar(53); }
+            if (lastDigit = 6) { do appendChar(54); }
+            if (lastDigit = 7) { do appendChar(55); }
+            if (lastDigit = 8) { do appendChar(56); }
+            if (lastDigit = 9) { do appendChar(57); }
+            let quotient = quotient / 10;
+        }
+        if (chars[0] = 45) {
+            do reverse(1);
+        } else {
+            do reverse(0);
+        }
+        return;
+    }
+
+    method void reverse(int start) {
+        var int left, right;
+        var char temp;
+        let left = start;
+        let right = lengthValue - 1;
+        while (left < right) {
+            let temp = chars[left];
+            let chars[left] = chars[right];
+            let chars[right] = temp;
+            let left = left + 1;
+            let right = right - 1;
+        }
+        return;
     }
 
     /** Returns the new line character. */
     function char newLine() {
+        return 128;
     }
 
     /** Returns the backspace character. */
     function char backSpace() {
+        return 129;
     }
 
     /** Returns the double quote (") character. */
     function char doubleQuote() {
+        return 34;
     }
 }

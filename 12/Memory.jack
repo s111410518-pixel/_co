@@ -6,28 +6,84 @@
  * This library provides two services: direct access to the computer's main
  * memory (RAM), and allocation and recycling of memory blocks. The Hack RAM
  * consists of 32,768 words, each holding a 16-bit binary number.
- */ 
+ */
 class Memory {
+    static Array ram;
+    static Array freeList;
+    static int heapBase;
+    static int heapEnd;
 
     /** Initializes the class. */
     function void init() {
+        let ram = 0;
+        let heapBase = 2048;
+        let heapEnd = 16384;
+        let freeList = heapBase;
+        let freeList[0] = heapEnd - heapBase;
+        let freeList[1] = 0;
+        return;
     }
 
     /** Returns the RAM value at the given address. */
     function int peek(int address) {
+        return ram[address];
     }
 
     /** Sets the RAM value at the given address to the given value. */
     function void poke(int address, int value) {
+        let ram[address] = value;
+        return;
     }
 
     /** Finds an available RAM block of the given size and returns
      *  a reference to its base address. */
     function int alloc(int size) {
+        var Array block, previous, next;
+        var int blockSize;
+
+        if (size < 0) {
+            do Sys.error(5);
+        }
+        if (size = 0) {
+            let size = 1;
+        }
+        let size = size + 1;
+        let block = freeList;
+        let previous = 0;
+
+        while ((~(block = 0)) & (block[0] < size)) {
+            let previous = block;
+            let block = block[1];
+        }
+        if (block = 0) {
+            do Sys.error(6);
+            return 0;
+        }
+
+        let blockSize = block[0];
+        if (blockSize = size) {
+            let next = block[1];
+            if (previous = 0) {
+                let freeList = next;
+            } else {
+                let previous[1] = next;
+            }
+        } else {
+            let blockSize = blockSize - size;
+            let block[0] = blockSize;
+            let block = block + blockSize;
+            let block[0] = size;
+        }
+        return block + 1;
     }
 
     /** De-allocates the given object (cast as an array) by making
      *  it available for future allocations. */
     function void deAlloc(Array o) {
-    }    
+        var Array block;
+        let block = o - 1;
+        let block[1] = freeList;
+        let freeList = block;
+        return;
+    }
 }
