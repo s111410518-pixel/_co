@@ -39,5 +39,43 @@ CHIP CPU {
         pc[15];          // address of next instruction
 
     PARTS:
-    // Put your code here:
+    Not(in=instruction[15],out=isAInstruction);
+    Or(a=isAInstruction,b=instruction[5],out=loadA);
+
+    Mux16(a=instruction,b=aluOut,sel=instruction[15],out=aIn);
+    ARegister(in=aIn,load=loadA,out=aOut,out[0..14]=addressM);
+
+    Mux16(a=aOut,b=inM,sel=instruction[12],out=aluY);
+    ALU(
+        x=dOut,
+        y=aluY,
+        zx=instruction[11],
+        nx=instruction[10],
+        zy=instruction[9],
+        ny=instruction[8],
+        f=instruction[7],
+        no=instruction[6],
+        out=aluOut,
+        zr=zr,
+        ng=ng
+    );
+    And16(a=aluOut,b=aluOut,out=outM);
+
+    And(a=instruction[15],b=instruction[4],out=loadD);
+    DRegister(in=aluOut,load=loadD,out=dOut);
+
+    And(a=instruction[15],b=instruction[3],out=writeM);
+
+    And(a=ng,b=instruction[2],out=jumpNegative);
+    And(a=zr,b=instruction[1],out=jumpZero);
+
+    Or(a=ng,b=zr,out=negativeOrZero);
+    Not(in=negativeOrZero,out=positive);
+    And(a=positive,b=instruction[0],out=jumpPositive);
+
+    Or(a=jumpNegative,b=jumpZero,out=jumpIfZeroOrNegative);
+    Or(a=jumpIfZeroOrNegative,b=jumpPositive,out=loadJump);
+    And(a=instruction[15],b=loadJump,out=loadPC);
+
+    PC(in=aOut,load=loadPC,inc=true,reset=reset,out[0..14]=pc);
 }
