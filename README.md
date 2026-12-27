@@ -8,6 +8,6 @@
 學生 | xxx
 學號 | xx
 
-## 第 12章作業系統 README
+## nand2tetris 作業系統 README
 
-- [nand2tetris 第 12章作業系統設計與運作原理](./12/README.md)
+- [nand2tetris 第 12章作業系統設計與運作原理](./作業系統/README.md)

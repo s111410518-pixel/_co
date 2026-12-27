@@ -10,14 +10,14 @@
 
 | 類別 | 負責功能 |
 |---|---|
-| [Array](Array.jack) | 動態建立與釋放陣列 |
-| [Memory](Memory.jack) | 直接記憶體存取與 heap 記憶體配置 |
-| [Math](Math.jack) | 乘法、除法、平方根、最大值、最小值與絕對值 |
-| [String](String.jack) | 字串儲存、字元操作及字串與整數轉換 |
-| [Screen](Screen.jack) | 點、線、矩形與圓形繪製 |
-| [Output](Output.jack) | 固定字型文字輸出與游標管理 |
-| [Keyboard](Keyboard.jack) | 讀取鍵盤狀態與文字、整數輸入 |
-| [Sys](Sys.jack) | 系統初始化、等待、停止與錯誤處理 |
+| [Array](../12/Array.jack) | 動態建立與釋放陣列 |
+| [Memory](../12/Memory.jack) | 直接記憶體存取與 heap 記憶體配置 |
+| [Math](../12/Math.jack) | 乘法、除法、平方根、最大值、最小值與絕對值 |
+| [String](../12/String.jack) | 字串儲存、字元操作及字串與整數轉換 |
+| [Screen](../12/Screen.jack) | 點、線、矩形與圓形繪製 |
+| [Output](../12/Output.jack) | 固定字型文字輸出與游標管理 |
+| [Keyboard](../12/Keyboard.jack) | 讀取鍵盤狀態與文字、整數輸入 |
+| [Sys](../12/Sys.jack) | 系統初始化、等待、停止與錯誤處理 |
 
 這些類別形成以下使用關係：
 
